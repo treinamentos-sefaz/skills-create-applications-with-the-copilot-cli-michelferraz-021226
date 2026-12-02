@@ -73,7 +73,7 @@ const operations = {
 
 function main(args) {
   const [operation, ...rawOperands] = args;
-  const op = operations[operation];
+  const op = Object.hasOwn(operations, operation) ? operations[operation] : undefined;
 
   if (!operation) {
     throw new Error(
@@ -90,7 +90,7 @@ function main(args) {
   }
 
   const operands = rawOperands.map((raw) => (raw.trim() === '' ? NaN : Number(raw)));
-  if (operands.some(Number.isNaN)) {
+  if (!operands.every(Number.isFinite)) {
     throw new Error('Argumentos inválidos: informe apenas números.');
   }
 

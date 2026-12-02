@@ -70,3 +70,26 @@ describe('squareRoot (square root)', () => {
     expect(() => squareRoot(-1)).toThrow('raiz quadrada de número negativo');
   });
 });
+
+describe('CLI', () => {
+  const { execFileSync } = require('child_process');
+  const path = require('path');
+  const run = (...args) => {
+    try {
+      return { out: execFileSync('node', [path.join(__dirname, '..', 'calculator.js'), ...args], { encoding: 'utf8', stdio: 'pipe' }).trim(), code: 0 };
+    } catch (e) {
+      return { out: e.stderr.trim(), code: e.status };
+    }
+  };
+
+  test('operação válida', () => expect(run('add', '2', '3')).toEqual({ out: '5', code: 0 }));
+  test('rejeita propriedades herdadas', () => {
+    const r = run('constructor', '2', '3');
+    expect(r.code).toBe(1);
+    expect(r.out).toMatch('Operação desconhecida');
+  });
+  test('rejeita operandos não finitos', () => {
+    expect(run('subtract', 'Infinity', 'Infinity').code).toBe(1);
+    expect(run('modulo', '1e999', '2').code).toBe(1);
+  });
+});
