@@ -3,31 +3,31 @@
  * Calculadora CLI
  *
  * Operações suportadas:
- *   add        (adição)        a + b
- *   subtract   (subtração)     a - b
- *   multiply   (multiplicação) a * b
- *   divide     (divisão)       a / b  (divisão por zero gera erro)
+ *   add        (addition / adição)              a + b
+ *   subtract   (subtraction / subtração)        a - b
+ *   multiply   (multiplication / multiplicação)  a * b
+ *   divide     (division / divisão)              a / b  (division by zero throws an error)
  *
  * Uso: node src/calculator.js <operação> <número1> <número2>
  * Exemplo: node src/calculator.js add 2 3
  */
 
-// Adição
+// Addition (adição)
 function add(a, b) {
   return a + b;
 }
 
-// Subtração
+// Subtraction (subtração)
 function subtract(a, b) {
   return a - b;
 }
 
-// Multiplicação
+// Multiplication (multiplicação)
 function multiply(a, b) {
   return a * b;
 }
 
-// Divisão
+// Division (divisão)
 function divide(a, b) {
   if (b === 0) {
     throw new Error('Divisão por zero não é permitida.');
